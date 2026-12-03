@@ -1,0 +1,563 @@
+
+                        <!DOCTYPE html>
+                        <html lang="en">
+                        <head>
+                            <meta charset="UTF-8">
+                            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+							<style>
+								body {
+									background-color: white; /* Ensure the iframe has a white background */
+								}
+
+								
+							</style>
+                        </head>
+                        <body>
+                            <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎄 Family Christmas Jeopardy! 🎄</title>
+<style>
+  :root {
+    --blue: #060ce9;
+    --dark-blue: #03067a;
+    --gold: #ffcc00;
+    --red: #c0392b;
+    --green: #1e8449;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: linear-gradient(180deg, #0b1d3a 0%, #123d2a 100%);
+    color: #fff;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  header { text-align: center; padding: 14px 10px 6px; }
+  h1 {
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    color: var(--gold);
+    text-shadow: 3px 3px 0 #000;
+    letter-spacing: 2px;
+  }
+
+  /* Toolbar */
+  #toolbar {
+    display: flex; flex-wrap: wrap; gap: 8px; justify-content: center;
+    margin: 8px auto 12px;
+  }
+  button {
+    font-family: inherit; cursor: pointer; border: none; border-radius: 8px;
+    padding: 8px 14px; font-size: 1rem; font-weight: bold;
+    background: #fff; color: #222; transition: transform .1s, opacity .2s;
+  }
+  button:hover:not(:disabled) { transform: scale(1.05); }
+  button:disabled { opacity: .35; cursor: not-allowed; }
+  .btn-red   { background: var(--red);   color: #fff; }
+  .btn-green { background: var(--green); color: #fff; }
+  .btn-gold  { background: var(--gold);  color: #000; }
+  label.toggle { display: flex; align-items: center; gap: 6px; font-weight: bold; }
+  .pulse { animation: pulse 1s infinite alternate; }
+  @keyframes pulse { from { box-shadow: 0 0 0 0 var(--gold); } to { box-shadow: 0 0 20px 6px var(--gold); } }
+
+  /* Board */
+  #board {
+    display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px;
+    max-width: 1300px; margin: 0 auto; padding: 0 12px;
+  }
+  .cat, .cell {
+    background: var(--blue); border: 3px solid #000; border-radius: 6px;
+    display: flex; align-items: center; justify-content: center; text-align: center;
+  }
+  .cat {
+    min-height: 90px; padding: 6px; font-weight: 900; text-transform: uppercase;
+    font-size: clamp(.7rem, 1.4vw, 1.1rem); text-shadow: 2px 2px 0 #000;
+  }
+  .cell {
+    height: clamp(60px, 11vh, 100px); color: var(--gold); cursor: pointer;
+    font-size: clamp(1.4rem, 3vw, 2.6rem); font-weight: 900; text-shadow: 3px 3px 0 #000;
+    transition: transform .15s, background .15s;
+  }
+  .cell:hover { transform: scale(1.05); background: #2a30ff; }
+  .cell.used { background: var(--dark-blue); color: transparent; text-shadow: none; cursor: default; transform: none; }
+
+  /* Scoreboard */
+  #scores {
+    display: flex; flex-wrap: wrap; gap: 12px; justify-content: center;
+    padding: 18px 12px 30px;
+  }
+  .team {
+    background: var(--blue); border: 3px solid var(--gold); border-radius: 10px;
+    padding: 10px; width: 200px; text-align: center; position: relative;
+  }
+  .team input {
+    width: 100%; text-align: center; font-size: 1.1rem; font-weight: bold;
+    background: transparent; border: none; border-bottom: 2px dashed #fff8;
+    color: #fff; padding: 4px; font-family: inherit;
+  }
+  .team .score { font-size: 2rem; font-weight: 900; color: var(--gold); margin: 6px 0; text-shadow: 2px 2px 0 #000; }
+  .team .score.neg { color: #ff6b6b; }
+  .team .adj { display: flex; gap: 6px; justify-content: center; }
+  .team .adj button { padding: 4px 10px; font-size: .85rem; }
+  .team .remove {
+    position: absolute; top: -10px; right: -10px; width: 26px; height: 26px; padding: 0;
+    border-radius: 50%; background: var(--red); color: #fff; font-size: .8rem;
+  }
+
+  /* Modal */
+  #modal {
+    position: fixed; inset: 0; background: var(--blue); z-index: 100;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 30px; text-align: center; gap: 24px;
+  }
+  .hidden { display: none !important; }
+  #mHead { font-size: clamp(1rem, 2vw, 1.5rem); color: var(--gold); font-weight: bold; text-transform: uppercase; letter-spacing: 2px; }
+  #mBody {
+    font-size: clamp(1.6rem, 4vw, 3.4rem); font-weight: bold; max-width: 1100px;
+    text-shadow: 3px 3px 0 #000; line-height: 1.3; text-transform: uppercase;
+  }
+  #mAnswer {
+    font-size: clamp(1.4rem, 3.4vw, 2.8rem); color: var(--gold); font-weight: 900;
+    text-shadow: 3px 3px 0 #000;
+  }
+  #mControls { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+  .judge {
+    background: #0008; border-radius: 10px; padding: 8px 12px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .judge span { font-weight: bold; min-width: 80px; }
+  .judge input, #mControls select, #mControls input[type=number] {
+    font-size: 1.1rem; padding: 6px; border-radius: 6px; border: none; width: 110px;
+  }
+  #mControls select { width: auto; }
+  .dd {
+    font-size: clamp(3rem, 9vw, 7rem); color: var(--gold); font-weight: 900;
+    text-shadow: 5px 5px 0 #000; animation: spin .8s ease-out;
+  }
+  @keyframes spin { from { transform: scale(0) rotate(-720deg); } to { transform: scale(1) rotate(0); } }
+
+  /* Timer bar */
+  #timerBar { width: min(600px, 80vw); height: 12px; background: #0006; border-radius: 6px; overflow: hidden; }
+  #timerFill { height: 100%; width: 100%; background: var(--gold); }
+
+  /* Snow */
+  .flake {
+    position: fixed; top: -20px; color: #fff; pointer-events: none; z-index: 0;
+    animation: fall linear infinite; opacity: .8;
+  }
+  @keyframes fall { to { transform: translateY(110vh) rotate(360deg); } }
+  header, #toolbar, #board, #scores { position: relative; z-index: 1; }
+</style>
+</head>
+<body>
+
+<header><h1>🎄 Family Christmas Jeopardy! 🎄</h1></header>
+
+<div id="toolbar">
+  <button class="btn-green" id="addTeamBtn">➕ Add Team</button>
+  <label class="toggle"><input type="checkbox" id="penaltyToggle"> Subtract points for wrong answers</label>
+  <label class="toggle"><input type="checkbox" id="timerToggle"> 15-sec timer</label>
+  <button class="btn-gold" id="finalBtn">🎁 Final Jeopardy</button>
+  <button class="btn-red" id="resetBtn">🔄 Reset Game</button>
+</div>
+
+<div id="board"></div>
+<div id="scores"></div>
+
+<div id="modal" class="hidden">
+  <div id="mHead"></div>
+  <div id="mBody"></div>
+  <div id="timerBar" class="hidden"><div id="timerFill"></div></div>
+  <div id="mAnswer" class="hidden"></div>
+  <div id="mControls"></div>
+</div>
+
+<script>
+/* =========================================================
+   GAME CONTENT: edit clues here
+   dd: true marks a Daily Double
+   ========================================================= */
+const CATEGORIES = [
+  { name: "🌍 Christmas Around the World", clues: [
+    { q: "In this Asian country, many families order KFC for Christmas dinner, often weeks in advance.", a: "What is Japan?" },
+    { q: "A giant straw Yule Goat in the town of Gävle, in this Scandinavian country, has famously been burned down many times.", a: "What is Sweden?" },
+    { q: "In Mexico, these processions from December 16–24 reenact Mary and Joseph's search for shelter.", a: "What are Las Posadas?" },
+    { q: "This horned, half-goat creature from Alpine folklore punishes naughty children during the Christmas season.", a: "Who is Krampus?" },
+    { q: "The Christmas tree tradition comes from this country. Prince Albert later made it popular in Britain.", a: "What is Germany?" },
+  ]},
+  { name: "🎬 Holiday Movies", clues: [
+    { q: "\"Keep the change, ya filthy animal!\"", a: "What is Home Alone?" },
+    { q: "Buddy the Elf's four main food groups are candy, candy canes, candy corns and this.", a: "What is syrup?" },
+    { q: "Ralphie's dream gift in A Christmas Story, which everyone warns him will shoot his eye out.", a: "What is a Red Ryder BB gun?", dd: true },
+    { q: "The Los Angeles skyscraper where John McClane fights the bad guys in Die Hard.", a: "What is Nakatomi Plaza?" },
+    { q: "The angel who earns his wings by helping George Bailey in It's a Wonderful Life.", a: "Who is Clarence?" },
+  ]},
+  { name: "🎵 Music Mix", clues: [
+    { q: "This Mariah Carey song climbs back up the charts every December.", a: "What is \"All I Want for Christmas Is You\"?" },
+    { q: "Known as \"The King of Rock and Roll,\" he had a hit with \"Blue Christmas.\"", a: "Who is Elvis Presley?" },
+    { q: "Taylor Swift's record-breaking concert tour, which celebrated every era of her career.", a: "What is The Eras Tour?" },
+    { q: "Freddie Mercury fronted this band, known for \"Bohemian Rhapsody\" and \"We Will Rock You.\"", a: "Who is Queen?" },
+    { q: "This Puerto Rican singer wrote and recorded \"Feliz Navidad\" in 1970.", a: "Who is José Feliciano?" },
+  ]},
+  { name: "🍪 Sweet Treats & Eats", clues: [
+    { q: "This striped peppermint treat is shaped like a shepherd's crook.", a: "What is a candy cane?" },
+    { q: "This creamy holiday drink is made with milk, cream, sugar and eggs.", a: "What is eggnog?" },
+    { q: "This tall, dome-shaped Italian sweet bread with candied fruit comes from Milan.", a: "What is panettone?" },
+    { q: "First sold in 1912, this chocolate sandwich cookie is often called America's best-selling cookie.", a: "What is an Oreo?" },
+    { q: "Harvested from crocus flowers, this is the most expensive spice in the world by weight.", a: "What is saffron?" },
+  ]},
+  { name: "📺 Pop Culture Potpourri", clues: [
+    { q: "Ross, Rachel, Monica, Chandler, Joey and Phoebe hang out at Central Perk in this sitcom.", a: "What is Friends?" },
+    { q: "Harry Potter goes to this wizarding school.", a: "What is Hogwarts?" },
+    { q: "This Netflix series is set in Hawkins, Indiana, and features the Upside Down.", a: "What is Stranger Things?" },
+    { q: "Directed by Greta Gerwig, this pink-filled movie was the top-grossing film worldwide in 2023.", a: "What is Barbie?", dd: true },
+    { q: "The name of Thor's enchanted hammer.", a: "What is Mjölnir?" },
+  ]},
+  { name: "❄️ Science & Geography", clues: [
+    { q: "This planet is known as the \"Red Planet.\"", a: "What is Mars?" },
+    { q: "The largest ocean on Earth.", a: "What is the Pacific Ocean?" },
+    { q: "Snowflakes almost always have this many sides or arms.", a: "What is six?" },
+    { q: "In North America, wild reindeer go by this name.", a: "What is a caribou?" },
+    { q: "Counting its overseas territories, this country has the most time zones in the world (12).", a: "What is France?" },
+  ]},
+];
+
+const FINAL = {
+  category: "Christmas Carols",
+  q: "First performed on Christmas Eve 1818 in a small Austrian village, this carol was originally written with guitar accompaniment. It is now one of the most recorded songs in history.",
+  a: "What is \"Silent Night\" (\"Stille Nacht\")?"
+};
+
+const TIMER_SECONDS = 15;
+
+/* =========================================================
+   STATE (auto-saved so a browser refresh won't lose the game)
+   ========================================================= */
+const SAVE_KEY = "xmasJeopardyState";
+const freshState = () => ({
+  teams: [{ name: "Team 1", score: 0 }, { name: "Team 2", score: 0 }],
+  used: [], penalty: false, timer: false
+});
+let state = JSON.parse(localStorage.getItem(SAVE_KEY) || "null") || freshState();
+let current = null;
+let timerInterval = null;
+
+const save = () => localStorage.setItem(SAVE_KEY, JSON.stringify(state));
+const $ = id => document.getElementById(id);
+const money = n => (n < 0 ? "-$" : "$") + Math.abs(n).toLocaleString();
+function el(tag, props = {}, ...kids) {
+  const e = document.createElement(tag);
+  Object.assign(e, props);
+  e.append(...kids);
+  return e;
+}
+
+/* ---------------- Board ---------------- */
+function renderBoard() {
+  const board = $("board");
+  board.innerHTML = "";
+  CATEGORIES.forEach(cat => board.appendChild(el("div", { className: "cat", textContent: cat.name })));
+  for (let r = 0; r < 5; r++) {
+    CATEGORIES.forEach((cat, c) => {
+      const id = `${c}-${r}`;
+      const used = state.used.includes(id);
+      const cell = el("div", { className: "cell" + (used ? " used" : ""), textContent: "$" + (r + 1) * 100 });
+      if (!used) cell.onclick = () => openClue(c, r);
+      board.appendChild(cell);
+    });
+  }
+  $("finalBtn").classList.toggle("pulse", state.used.length >= CATEGORIES.length * 5);
+}
+
+/* ---------------- Scoreboard ---------------- */
+function renderScores() {
+  const box = $("scores");
+  box.innerHTML = "";
+  state.teams.forEach((t, i) => {
+    const name = el("input", { value: t.name, oninput: e => { t.name = e.target.value; save(); } });
+    const score = el("div", { className: "score" + (t.score < 0 ? " neg" : ""), textContent: money(t.score) });
+    const adj = el("div", { className: "adj" },
+      el("button", { textContent: "−100", onclick: () => changeScore(i, -100) }),
+      el("button", { textContent: "+100", onclick: () => changeScore(i, 100) })
+    );
+    const card = el("div", { className: "team" }, name, score, adj);
+    if (state.teams.length > 1) {
+      card.appendChild(el("button", {
+        className: "remove", textContent: "✕", title: "Remove team",
+        onclick: () => { if (confirm(`Remove ${t.name}?`)) { state.teams.splice(i, 1); save(); renderScores(); } }
+      }));
+    }
+    box.appendChild(card);
+  });
+}
+function changeScore(i, amt) { state.teams[i].score += amt; save(); renderScores(); }
+
+/* ---------------- Modal helpers ---------------- */
+function openModal(head) {
+  $("modal").classList.remove("hidden");
+  $("mHead").textContent = head;
+  $("mBody").innerHTML = "";
+  $("mAnswer").classList.add("hidden");
+  $("mControls").innerHTML = "";
+  stopTimer();
+}
+function closeModal() {
+  stopTimer();
+  $("modal").classList.add("hidden");
+  current = null;
+}
+function revealAnswer() {
+  stopTimer();
+  $("mAnswer").classList.remove("hidden");
+  if (current) { current.revealed = true; current.final ? renderFinalControls() : renderClueControls(); }
+}
+
+/* ---------------- Timer ---------------- */
+function startTimer() {
+  if (!state.timer) return;
+  const bar = $("timerBar"), fill = $("timerFill");
+  bar.classList.remove("hidden");
+  const start = Date.now();
+  fill.style.width = "100%";
+  timerInterval = setInterval(() => {
+    const left = 1 - (Date.now() - start) / (TIMER_SECONDS * 1000);
+    fill.style.width = Math.max(0, left * 100) + "%";
+    fill.style.background = left < 0.33 ? "#ff4d4d" : "var(--gold)";
+    if (left <= 0) stopTimer();
+  }, 50);
+}
+function stopTimer() {
+  clearInterval(timerInterval);
+  timerInterval = null;
+  $("timerBar").classList.add("hidden");
+}
+
+/* ---------------- Regular clues ---------------- */
+function openClue(c, r) {
+  const clue = CATEGORIES[c].clues[r];
+  current = { id: `${c}-${r}`, clue, value: (r + 1) * 100, tried: new Set(), ddTeam: null, revealed: false };
+  openModal(`${CATEGORIES[c].name}: $${current.value}`);
+  clue.dd ? showDailyDouble() : showClue();
+}
+
+function showDailyDouble() {
+  $("mBody").appendChild(el("div", { className: "dd", textContent: "DAILY DOUBLE!" }));
+  const select = el("select");
+  state.teams.forEach((t, i) => select.appendChild(el("option", { value: i, textContent: t.name })));
+  const wager = el("input", { type: "number", min: 5, step: 5, value: current.value });
+  const maxNote = el("span");
+  const updateMax = () => {
+    const max = Math.max(state.teams[select.value].score, 500);
+    wager.max = max;
+    maxNote.textContent = `(max ${money(max)})`;
+  };
+  select.onchange = updateMax;
+  updateMax();
+  const go = el("button", {
+    className: "btn-gold", textContent: "Show Clue ▶",
+    onclick: () => {
+      const max = +wager.max;
+      current.ddTeam = +select.value;
+      current.value = Math.min(Math.max(5, Math.round(+wager.value || 0)), max);
+      $("mHead").textContent += ` | ${state.teams[current.ddTeam].name} wagers ${money(current.value)}`;
+      showClue();
+    }
+  });
+  $("mControls").append(
+    el("div", { className: "row" }, el("span", { textContent: "Team: " }), select),
+    el("div", { className: "row" }, el("span", { textContent: "Wager: " }), wager, maxNote),
+    go
+  );
+}
+
+function showClue() {
+  $("mBody").textContent = current.clue.q;
+  $("mAnswer").textContent = current.clue.a;
+  renderClueControls();
+  startTimer();
+}
+
+function renderClueControls() {
+  const ctr = $("mControls");
+  ctr.innerHTML = "";
+  if (!current.revealed) {
+    ctr.appendChild(el("button", { className: "btn-gold", textContent: "👀 Reveal Answer (Space)", onclick: revealAnswer }));
+  }
+  const teamIdx = current.ddTeam !== null ? [current.ddTeam] : state.teams.map((_, i) => i);
+  const ddDone = current.ddTeam !== null && current.tried.size > 0;
+  const row = el("div", { className: "row" });
+  teamIdx.forEach(i => {
+    const off = current.tried.has(i) || ddDone;
+    row.appendChild(el("div", { className: "judge" },
+      el("span", { textContent: state.teams[i].name }),
+      el("button", { className: "btn-green", textContent: "✔", disabled: off, onclick: () => judge(i, true) }),
+      el("button", { className: "btn-red", textContent: "✘", disabled: off, onclick: () => judge(i, false) })
+    ));
+  });
+  ctr.appendChild(row);
+  ctr.appendChild(el("button", { textContent: "Close / No One Got It (Esc)", onclick: finishClue }));
+}
+
+function judge(i, correct) {
+  const team = state.teams[i];
+  if (correct) {
+    team.score += current.value;
+    save(); renderScores();
+    finishClue();
+    return;
+  }
+  // Daily Doubles always cost the wager; regular clues follow the penalty toggle
+  if (state.penalty || current.ddTeam !== null) team.score -= current.value;
+  current.tried.add(i);
+  save(); renderScores();
+  if (current.ddTeam !== null) revealAnswer();
+  else renderClueControls();
+}
+
+function finishClue() {
+  if (current && !state.used.includes(current.id)) state.used.push(current.id);
+  save();
+  closeModal();
+  renderBoard();
+  renderScores();
+}
+
+/* ---------------- Final Jeopardy ---------------- */
+function openFinal() {
+  current = { final: true, stage: "wager", wagers: [], judged: new Set(), revealed: false };
+  openModal("🎁 FINAL JEOPARDY 🎁");
+  $("mBody").textContent = "Category: " + FINAL.category;
+  $("mAnswer").textContent = FINAL.a;
+  renderFinalControls();
+}
+
+function renderFinalControls() {
+  const ctr = $("mControls");
+  ctr.innerHTML = "";
+
+  if (current.stage === "wager") {
+    ctr.appendChild(el("div", { textContent: "Teams write their secret wagers down, then the host enters them:" }));
+    const row = el("div", { className: "row" });
+    const inputs = state.teams.map(t => {
+      const max = Math.max(0, t.score);
+      const inp = el("input", { type: "number", min: 0, max, value: 0 });
+      row.appendChild(el("div", { className: "judge" },
+        el("span", { textContent: `${t.name} (max ${money(max)})` }), inp));
+      return inp;
+    });
+    ctr.appendChild(row);
+    ctr.appendChild(el("button", {
+      className: "btn-gold", textContent: "Show Final Clue ▶",
+      onclick: () => {
+        current.wagers = inputs.map((inp, i) =>
+          Math.min(Math.max(0, Math.round(+inp.value || 0)), Math.max(0, state.teams[i].score)));
+        current.stage = "clue";
+        $("mBody").textContent = FINAL.q;
+        renderFinalControls();
+        startTimer();
+      }
+    }));
+    return;
+  }
+
+  if (current.stage === "clue") {
+    if (!current.revealed) {
+      ctr.appendChild(el("button", { className: "btn-gold", textContent: "👀 Reveal Answer (Space)", onclick: revealAnswer }));
+    }
+    const row = el("div", { className: "row" });
+    state.teams.forEach((t, i) => {
+      const done = current.judged.has(i);
+      row.appendChild(el("div", { className: "judge" },
+        el("span", { textContent: `${t.name}: ${money(current.wagers[i])}` }),
+        el("button", { className: "btn-green", textContent: "✔", disabled: done, onclick: () => judgeFinal(i, true) }),
+        el("button", { className: "btn-red", textContent: "✘", disabled: done, onclick: () => judgeFinal(i, false) })
+      ));
+    });
+    ctr.appendChild(row);
+    ctr.appendChild(el("button", { className: "btn-gold", textContent: "🏆 Show the Winner", onclick: showWinner }));
+  }
+}
+
+function judgeFinal(i, correct) {
+  state.teams[i].score += correct ? current.wagers[i] : -current.wagers[i];
+  current.judged.add(i);
+  save(); renderScores(); renderFinalControls();
+}
+
+function showWinner() {
+  stopTimer();
+  const top = Math.max(...state.teams.map(t => t.score));
+  const winners = state.teams.filter(t => t.score === top).map(t => t.name);
+  $("mHead").textContent = "🎉 CONGRATULATIONS! 🎉";
+  $("mBody").textContent = `🏆 ${winners.join(" & ")} ${winners.length > 1 ? "tie" : "wins"} with ${money(top)}!`;
+  $("mAnswer").classList.add("hidden");
+  $("mControls").innerHTML = "";
+  $("mControls").appendChild(el("button", { textContent: "Close", onclick: closeModal }));
+  current = null;
+  makeSnow(120, true);
+}
+
+/* ---------------- Snow ---------------- */
+function makeSnow(count, burst = false) {
+  const chars = burst ? ["🎁", "⭐", "🎄", "❄", "🎉"] : ["❄", "❅", "❆"];
+  for (let i = 0; i < count; i++) {
+    const f = el("div", { className: "flake", textContent: chars[Math.floor(Math.random() * chars.length)] });
+    f.style.left = Math.random() * 100 + "vw";
+    f.style.fontSize = 10 + Math.random() * 20 + "px";
+    f.style.animationDuration = 5 + Math.random() * 10 + "s";
+    f.style.animationDelay = (burst ? Math.random() * 2 : Math.random() * 10) + "s";
+    if (burst) { f.style.zIndex = 200; f.style.animationIterationCount = 1; setTimeout(() => f.remove(), 16000); }
+    document.body.appendChild(f);
+  }
+}
+
+/* ---------------- Toolbar & keyboard ---------------- */
+$("addTeamBtn").onclick = () => {
+  state.teams.push({ name: `Team ${state.teams.length + 1}`, score: 0 });
+  save(); renderScores();
+};
+$("penaltyToggle").checked = state.penalty;
+$("penaltyToggle").onchange = e => { state.penalty = e.target.checked; save(); };
+$("timerToggle").checked = state.timer;
+$("timerToggle").onchange = e => { state.timer = e.target.checked; save(); };
+$("finalBtn").onclick = () => {
+  const left = CATEGORIES.length * 5 - state.used.length;
+  if (left > 0 && !confirm(`There are still ${left} clues left. Go to Final Jeopardy anyway?`)) return;
+  openFinal();
+};
+$("resetBtn").onclick = () => {
+  if (!confirm("Reset the whole game? Scores and the board will be cleared.")) return;
+  const names = state.teams.map(t => t.name);
+  state = freshState();
+  state.teams = names.map(name => ({ name, score: 0 }));  // keep team names
+  save(); renderBoard(); renderScores();
+  $("penaltyToggle").checked = state.penalty;
+  $("timerToggle").checked = state.timer;
+};
+
+document.addEventListener("keydown", e => {
+  if ($("modal").classList.contains("hidden") || e.target.tagName === "INPUT") return;
+  if (e.code === "Space" && current && !current.revealed && $("mAnswer").textContent &&
+      (!current.final || current.stage === "clue")) {
+    e.preventDefault(); revealAnswer();
+  }
+  if (e.code === "Escape") current && !current.final ? finishClue() : closeModal();
+});
+
+/* ---------------- Start ---------------- */
+renderBoard();
+renderScores();
+makeSnow(40);
+</script>
+</body>
+</html>
+
+							<script>
+                            	
+							</script>
+                        </body>
+                        </html>
+                    
