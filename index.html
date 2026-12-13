@@ -18,7 +18,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>🎄 Family Christmas Jeopardy! 🎄</title>
+<title>🎄 Family Christmas Jeopardy! Medium Edition 🎄</title>
 <style>
   :root {
     --blue: #060ce9;
@@ -42,10 +42,11 @@
     text-shadow: 3px 3px 0 #000;
     letter-spacing: 2px;
   }
+  .subtitle { color: #ddd; font-weight: bold; margin-top: 4px; }
 
   /* Toolbar */
   #toolbar {
-    display: flex; flex-wrap: wrap; gap: 8px; justify-content: center;
+    display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; align-items: center;
     margin: 8px auto 12px;
   }
   button {
@@ -62,10 +63,35 @@
   .pulse { animation: pulse 1s infinite alternate; }
   @keyframes pulse { from { box-shadow: 0 0 0 0 var(--gold); } to { box-shadow: 0 0 20px 6px var(--gold); } }
 
+  /* Scoreboard (above the board so new teams are always visible) */
+  #scores {
+    display: flex; flex-wrap: wrap; gap: 12px; justify-content: center;
+    padding: 4px 12px 14px;
+  }
+  .team {
+    background: var(--blue); border: 3px solid var(--gold); border-radius: 10px;
+    padding: 8px 10px; width: 190px; text-align: center; position: relative;
+  }
+  .team input {
+    width: 100%; text-align: center; font-size: 1.1rem; font-weight: bold;
+    background: transparent; border: none; border-bottom: 2px dashed #fff8;
+    color: #fff; padding: 4px; font-family: inherit;
+  }
+  .team .score { font-size: 1.8rem; font-weight: 900; color: var(--gold); margin: 4px 0; text-shadow: 2px 2px 0 #000; }
+  .team .score.neg { color: #ff6b6b; }
+  .team .adj { display: flex; gap: 6px; justify-content: center; }
+  .team .adj button { padding: 4px 10px; font-size: .85rem; }
+  .team .remove {
+    position: absolute; top: -10px; right: -10px; width: 26px; height: 26px; padding: 0;
+    border-radius: 50%; background: var(--red); color: #fff; font-size: .8rem;
+  }
+  .team.flash { animation: flash 1.2s ease-out; }
+  @keyframes flash { from { box-shadow: 0 0 25px 10px var(--gold); } to { box-shadow: none; } }
+
   /* Board */
   #board {
     display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px;
-    max-width: 1300px; margin: 0 auto; padding: 0 12px;
+    max-width: 1300px; margin: 0 auto; padding: 0 12px 30px;
   }
   .cat, .cell {
     background: var(--blue); border: 3px solid #000; border-radius: 6px;
@@ -83,29 +109,6 @@
   .cell:hover { transform: scale(1.05); background: #2a30ff; }
   .cell.used { background: var(--dark-blue); color: transparent; text-shadow: none; cursor: default; transform: none; }
 
-  /* Scoreboard */
-  #scores {
-    display: flex; flex-wrap: wrap; gap: 12px; justify-content: center;
-    padding: 18px 12px 30px;
-  }
-  .team {
-    background: var(--blue); border: 3px solid var(--gold); border-radius: 10px;
-    padding: 10px; width: 200px; text-align: center; position: relative;
-  }
-  .team input {
-    width: 100%; text-align: center; font-size: 1.1rem; font-weight: bold;
-    background: transparent; border: none; border-bottom: 2px dashed #fff8;
-    color: #fff; padding: 4px; font-family: inherit;
-  }
-  .team .score { font-size: 2rem; font-weight: 900; color: var(--gold); margin: 6px 0; text-shadow: 2px 2px 0 #000; }
-  .team .score.neg { color: #ff6b6b; }
-  .team .adj { display: flex; gap: 6px; justify-content: center; }
-  .team .adj button { padding: 4px 10px; font-size: .85rem; }
-  .team .remove {
-    position: absolute; top: -10px; right: -10px; width: 26px; height: 26px; padding: 0;
-    border-radius: 50%; background: var(--red); color: #fff; font-size: .8rem;
-  }
-
   /* Modal */
   #modal {
     position: fixed; inset: 0; background: var(--blue); z-index: 100;
@@ -115,7 +118,7 @@
   .hidden { display: none !important; }
   #mHead { font-size: clamp(1rem, 2vw, 1.5rem); color: var(--gold); font-weight: bold; text-transform: uppercase; letter-spacing: 2px; }
   #mBody {
-    font-size: clamp(1.6rem, 4vw, 3.4rem); font-weight: bold; max-width: 1100px;
+    font-size: clamp(1.6rem, 4vw, 3.2rem); font-weight: bold; max-width: 1100px;
     text-shadow: 3px 3px 0 #000; line-height: 1.3; text-transform: uppercase;
   }
   #mAnswer {
@@ -123,7 +126,7 @@
     text-shadow: 3px 3px 0 #000;
   }
   #mControls { display: flex; flex-direction: column; align-items: center; gap: 14px; }
-  .row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; align-items: center; }
   .judge {
     background: #0008; border-radius: 10px; padding: 8px 12px;
     display: flex; align-items: center; gap: 8px;
@@ -154,18 +157,21 @@
 </head>
 <body>
 
-<header><h1>🎄 Family Christmas Jeopardy! 🎄</h1></header>
+<header>
+  <h1>🎄 Family Christmas Jeopardy! 🎄</h1>
+  <div class="subtitle">⭐ Medium Edition ⭐</div>
+</header>
 
 <div id="toolbar">
   <button class="btn-green" id="addTeamBtn">➕ Add Team</button>
   <label class="toggle"><input type="checkbox" id="penaltyToggle"> Subtract points for wrong answers</label>
-  <label class="toggle"><input type="checkbox" id="timerToggle"> 15-sec timer</label>
+  <label class="toggle"><input type="checkbox" id="timerToggle"> 20-sec timer</label>
   <button class="btn-gold" id="finalBtn">🎁 Final Jeopardy</button>
   <button class="btn-red" id="resetBtn">🔄 Reset Game</button>
 </div>
 
-<div id="board"></div>
 <div id="scores"></div>
+<div id="board"></div>
 
 <div id="modal" class="hidden">
   <div id="mHead"></div>
@@ -178,74 +184,81 @@
 <script>
 /* =========================================================
    GAME CONTENT: edit clues here
-   dd: true marks a Daily Double
+   q = clue, a = answer, dd: true = Daily Double
    ========================================================= */
 const CATEGORIES = [
   { name: "🌍 Christmas Around the World", clues: [
-    { q: "In this Asian country, many families order KFC for Christmas dinner, often weeks in advance.", a: "What is Japan?" },
-    { q: "A giant straw Yule Goat in the town of Gävle, in this Scandinavian country, has famously been burned down many times.", a: "What is Sweden?" },
-    { q: "In Mexico, these processions from December 16–24 reenact Mary and Joseph's search for shelter.", a: "What are Las Posadas?" },
-    { q: "This horned, half-goat creature from Alpine folklore punishes naughty children during the Christmas season.", a: "Who is Krampus?" },
-    { q: "The Christmas tree tradition comes from this country. Prince Albert later made it popular in Britain.", a: "What is Germany?" },
+    { q: "In the Netherlands, Sinterklaas traditionally arrives by steamboat from this country.", a: "What is Spain?" },
+    { q: "In Italy, a kindly witch named La Befana brings gifts to children on January 6, the date of this holiday.", a: "What is Epiphany?" },
+    { q: "Star-shaped lanterns called parols are a beloved Christmas symbol in this Southeast Asian country.", a: "What is the Philippines?" },
+    { q: "In Iceland, 13 of these mischievous characters visit children, one per night, in the 13 nights before Christmas.", a: "Who are the Yule Lads?", dd: true },
+    { q: "In Ukraine, many families decorate their trees with ornaments shaped like these, from a legend about a poor widow's tree.", a: "What are spider webs (spiders)?" },
   ]},
   { name: "🎬 Holiday Movies", clues: [
-    { q: "\"Keep the change, ya filthy animal!\"", a: "What is Home Alone?" },
-    { q: "Buddy the Elf's four main food groups are candy, candy canes, candy corns and this.", a: "What is syrup?" },
-    { q: "Ralphie's dream gift in A Christmas Story, which everyone warns him will shoot his eye out.", a: "What is a Red Ryder BB gun?", dd: true },
-    { q: "The Los Angeles skyscraper where John McClane fights the bad guys in Die Hard.", a: "What is Nakatomi Plaza?" },
-    { q: "The angel who earns his wings by helping George Bailey in It's a Wonderful Life.", a: "Who is Clarence?" },
+    { q: "This is the name of the Grinch's loyal dog, who is forced to play a reindeer.", a: "Who is Max?" },
+    { q: "In National Lampoon's Christmas Vacation, Clark Griswold's Christmas bonus turns out to be a membership in this.", a: "What is the Jelly of the Month Club?" },
+    { q: "In The Polar Express, the boy chooses this item from Santa's sleigh as the first gift of Christmas.", a: "What is a sleigh bell?" },
+    { q: "In Home Alone 2: Lost in New York, Kevin checks into this famous hotel using his dad's credit card.", a: "What is the Plaza Hotel?" },
+    { q: "This is the name of George Bailey's hometown in It's a Wonderful Life.", a: "What is Bedford Falls?" },
   ]},
   { name: "🎵 Music Mix", clues: [
-    { q: "This Mariah Carey song climbs back up the charts every December.", a: "What is \"All I Want for Christmas Is You\"?" },
-    { q: "Known as \"The King of Rock and Roll,\" he had a hit with \"Blue Christmas.\"", a: "Who is Elvis Presley?" },
-    { q: "Taylor Swift's record-breaking concert tour, which celebrated every era of her career.", a: "What is The Eras Tour?" },
-    { q: "Freddie Mercury fronted this band, known for \"Bohemian Rhapsody\" and \"We Will Rock You.\"", a: "Who is Queen?" },
-    { q: "This Puerto Rican singer wrote and recorded \"Feliz Navidad\" in 1970.", a: "Who is José Feliciano?" },
+    { q: "George Michael and Andrew Ridgeley released \"Last Christmas\" in 1984 as this pop duo.", a: "Who is Wham!?" },
+    { q: "Bing Crosby's recording of this Irving Berlin song is considered the best-selling single of all time.", a: "What is \"White Christmas\"?" },
+    { q: "This singer's 2023 album GUTS includes the hit songs \"vampire\" and \"bad idea right?\"", a: "Who is Olivia Rodrigo?" },
+    { q: "In \"The Twelve Days of Christmas,\" this is the gift on the seventh day.", a: "What are seven swans a-swimming?" },
+    { q: "This Beyoncé album won the Grammy for Album of the Year in 2025.", a: "What is Cowboy Carter?" },
   ]},
   { name: "🍪 Sweet Treats & Eats", clues: [
-    { q: "This striped peppermint treat is shaped like a shepherd's crook.", a: "What is a candy cane?" },
-    { q: "This creamy holiday drink is made with milk, cream, sugar and eggs.", a: "What is eggnog?" },
-    { q: "This tall, dome-shaped Italian sweet bread with candied fruit comes from Milan.", a: "What is panettone?" },
-    { q: "First sold in 1912, this chocolate sandwich cookie is often called America's best-selling cookie.", a: "What is an Oreo?" },
-    { q: "Harvested from crocus flowers, this is the most expensive spice in the world by weight.", a: "What is saffron?" },
+    { q: "The French Christmas cake called bûche de Noël is decorated to look like this.", a: "What is a log (a Yule log)?" },
+    { q: "This German fruit bread, dusted with powdered sugar, is said to look like a baby wrapped in a blanket.", a: "What is stollen?" },
+    { q: "Traditional British Christmas pudding is often poured with this liquor and set on fire before serving.", a: "What is brandy?" },
+    { q: "Gingerbread houses became popular in Germany after the Brothers Grimm published this fairy tale.", a: "What is Hansel and Gretel?" },
+    { q: "This thick Mexican hot chocolate, made with masa (corn dough), is a holiday favorite with tamales.", a: "What is champurrado?" },
   ]},
   { name: "📺 Pop Culture Potpourri", clues: [
-    { q: "Ross, Rachel, Monica, Chandler, Joey and Phoebe hang out at Central Perk in this sitcom.", a: "What is Friends?" },
-    { q: "Harry Potter goes to this wizarding school.", a: "What is Hogwarts?" },
-    { q: "This Netflix series is set in Hawkins, Indiana, and features the Upside Down.", a: "What is Stranger Things?" },
-    { q: "Directed by Greta Gerwig, this pink-filled movie was the top-grossing film worldwide in 2023.", a: "What is Barbie?", dd: true },
-    { q: "The name of Thor's enchanted hammer.", a: "What is Mjölnir?" },
+    { q: "In The Office, Dwight Schrute runs a farm that grows this crop.", a: "What are beets?" },
+    { q: "Directed by Christopher Nolan, this 2023 film won the Oscar for Best Picture.", a: "What is Oppenheimer?" },
+    { q: "In The Mandalorian, the character fans first called \"Baby Yoda\" is actually named this.", a: "Who is Grogu?", dd: true },
+    { q: "In the early Marvel movies, Tony Stark's AI assistant is named this.", a: "Who is JARVIS?" },
+    { q: "In Friends, Ross dresses up as \"the Holiday\" one of these animals to teach his son about Hanukkah.", a: "What is an armadillo?" },
   ]},
   { name: "❄️ Science & Geography", clues: [
-    { q: "This planet is known as the \"Red Planet.\"", a: "What is Mars?" },
-    { q: "The largest ocean on Earth.", a: "What is the Pacific Ocean?" },
-    { q: "Snowflakes almost always have this many sides or arms.", a: "What is six?" },
-    { q: "In North America, wild reindeer go by this name.", a: "What is a caribou?" },
-    { q: "Counting its overseas territories, this country has the most time zones in the world (12).", a: "What is France?" },
+    { q: "The North Pole sits in the middle of this ocean, which is mostly covered in floating ice.", a: "What is the Arctic Ocean?" },
+    { q: "Unlike most deer species, both male and female reindeer grow these.", a: "What are antlers?" },
+    { q: "Mistletoe is called this type of plant because it takes water and nutrients from the tree it grows on.", a: "What is a parasitic plant (a parasite)?" },
+    { q: "Poinsettias are native to this country and were named after the first U.S. ambassador to it.", a: "What is Mexico?" },
+    { q: "The real Saint Nicholas was a 4th-century bishop in the city of Myra, located in this modern-day country.", a: "What is Turkey (Türkiye)?" },
   ]},
 ];
 
 const FINAL = {
-  category: "Christmas Carols",
-  q: "First performed on Christmas Eve 1818 in a small Austrian village, this carol was originally written with guitar accompaniment. It is now one of the most recorded songs in history.",
-  a: "What is \"Silent Night\" (\"Stille Nacht\")?"
+  category: "Christmas Literature",
+  q: "This 1823 poem, usually credited to Clement Clarke Moore, gave the names of Santa's eight reindeer to the world.",
+  a: "What is \"A Visit from St. Nicholas\" (\"'Twas the Night Before Christmas\")?"
 };
 
-const TIMER_SECONDS = 15;
+const TIMER_SECONDS = 20;
 
 /* =========================================================
-   STATE (auto-saved so a browser refresh won't lose the game)
+   STATE (auto-saves; still works if the browser blocks saving)
    ========================================================= */
-const SAVE_KEY = "xmasJeopardyState";
+const SAVE_KEY = "xmasJeopardyMediumState";
 const freshState = () => ({
   teams: [{ name: "Team 1", score: 0 }, { name: "Team 2", score: 0 }],
   used: [], penalty: false, timer: false
 });
-let state = JSON.parse(localStorage.getItem(SAVE_KEY) || "null") || freshState();
+let state;
+try {
+  state = JSON.parse(localStorage.getItem(SAVE_KEY)) || freshState();
+} catch (e) {
+  state = freshState();
+}
 let current = null;
 let timerInterval = null;
 
-const save = () => localStorage.setItem(SAVE_KEY, JSON.stringify(state));
+const save = () => {
+  try { localStorage.setItem(SAVE_KEY, JSON.stringify(state)); } catch (e) { /* saving unavailable */ }
+};
 const $ = id => document.getElementById(id);
 const money = n => (n < 0 ? "-$" : "$") + Math.abs(n).toLocaleString();
 function el(tag, props = {}, ...kids) {
@@ -301,6 +314,7 @@ function openModal(head) {
   $("mHead").textContent = head;
   $("mBody").innerHTML = "";
   $("mAnswer").classList.add("hidden");
+  $("mAnswer").textContent = "";
   $("mControls").innerHTML = "";
   stopTimer();
 }
@@ -338,7 +352,7 @@ function stopTimer() {
 /* ---------------- Regular clues ---------------- */
 function openClue(c, r) {
   const clue = CATEGORIES[c].clues[r];
-  current = { id: `${c}-${r}`, clue, value: (r + 1) * 100, tried: new Set(), ddTeam: null, revealed: false };
+  current = { id: `${c}-${r}`, clue, value: (r + 1) * 100, tried: new Set(), ddTeam: null, revealed: false, showingClue: false };
   openModal(`${CATEGORIES[c].name}: $${current.value}`);
   clue.dd ? showDailyDouble() : showClue();
 }
@@ -374,6 +388,7 @@ function showDailyDouble() {
 }
 
 function showClue() {
+  current.showingClue = true;
   $("mBody").textContent = current.clue.q;
   $("mAnswer").textContent = current.clue.a;
   renderClueControls();
@@ -409,7 +424,7 @@ function judge(i, correct) {
     finishClue();
     return;
   }
-  // Daily Doubles always cost the wager; regular clues follow the penalty toggle
+  // Daily Doubles always cost the wager; regular clues follow the penalty setting
   if (state.penalty || current.ddTeam !== null) team.score -= current.value;
   current.tried.add(i);
   save(); renderScores();
@@ -517,7 +532,13 @@ function makeSnow(count, burst = false) {
 /* ---------------- Toolbar & keyboard ---------------- */
 $("addTeamBtn").onclick = () => {
   state.teams.push({ name: `Team ${state.teams.length + 1}`, score: 0 });
-  save(); renderScores();
+  save();
+  renderScores();
+  const cards = document.querySelectorAll(".team");
+  const newest = cards[cards.length - 1];
+  newest.classList.add("flash");
+  newest.scrollIntoView({ behavior: "smooth", block: "center" });
+  newest.querySelector("input").select();
 };
 $("penaltyToggle").checked = state.penalty;
 $("penaltyToggle").onchange = e => { state.penalty = e.target.checked; save(); };
@@ -539,9 +560,9 @@ $("resetBtn").onclick = () => {
 };
 
 document.addEventListener("keydown", e => {
-  if ($("modal").classList.contains("hidden") || e.target.tagName === "INPUT") return;
+  if ($("modal").classList.contains("hidden") || ["INPUT", "SELECT"].includes(e.target.tagName)) return;
   if (e.code === "Space" && current && !current.revealed && $("mAnswer").textContent &&
-      (!current.final || current.stage === "clue")) {
+      (current.final ? current.stage === "clue" : current.showingClue)) {
     e.preventDefault(); revealAnswer();
   }
   if (e.code === "Escape") current && !current.final ? finishClue() : closeModal();
