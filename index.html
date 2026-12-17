@@ -18,7 +18,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>🎄 Family Christmas Jeopardy! Medium Edition 🎄</title>
+<title>🎄 Family Christmas Jeopardy! Just-Right Edition 🎄</title>
 <style>
   :root {
     --blue: #060ce9;
@@ -159,7 +159,7 @@
 
 <header>
   <h1>🎄 Family Christmas Jeopardy! 🎄</h1>
-  <div class="subtitle">⭐ Medium Edition ⭐</div>
+  <div class="subtitle">⭐ Just-Right Edition ⭐</div>
 </header>
 
 <div id="toolbar">
@@ -188,53 +188,53 @@
    ========================================================= */
 const CATEGORIES = [
   { name: "🌍 Christmas Around the World", clues: [
-    { q: "In the Netherlands, Sinterklaas traditionally arrives by steamboat from this country.", a: "What is Spain?" },
-    { q: "In Italy, a kindly witch named La Befana brings gifts to children on January 6, the date of this holiday.", a: "What is Epiphany?" },
-    { q: "Star-shaped lanterns called parols are a beloved Christmas symbol in this Southeast Asian country.", a: "What is the Philippines?" },
-    { q: "In Iceland, 13 of these mischievous characters visit children, one per night, in the 13 nights before Christmas.", a: "Who are the Yule Lads?", dd: true },
-    { q: "In Ukraine, many families decorate their trees with ornaments shaped like these, from a legend about a poor widow's tree.", a: "What are spider webs (spiders)?" },
+    { q: "In Australia, Christmas falls during this season, so many families celebrate at the beach.", a: "What is summer?" },
+    { q: "This candy-filled papier-mâché container, often shaped like a star at Christmastime, is broken at Mexican holiday parties.", a: "What is a piñata?" },
+    { q: "In Britain, these paper tubes go off with a \"snap\" when pulled and hold a paper crown, a joke, and a small toy.", a: "What are Christmas crackers?" },
+    { q: "In Russia, Grandfather Frost (Ded Moroz) is helped by his granddaughter Snegurochka, whose name means this.", a: "What is the Snow Maiden?" },
+    { q: "In Caracas, Venezuela, some streets close on Christmas mornings so people can travel to early Mass on these.", a: "What are roller skates?" },
   ]},
   { name: "🎬 Holiday Movies", clues: [
-    { q: "This is the name of the Grinch's loyal dog, who is forced to play a reindeer.", a: "Who is Max?" },
-    { q: "In National Lampoon's Christmas Vacation, Clark Griswold's Christmas bonus turns out to be a membership in this.", a: "What is the Jelly of the Month Club?" },
-    { q: "In The Polar Express, the boy chooses this item from Santa's sleigh as the first gift of Christmas.", a: "What is a sleigh bell?" },
-    { q: "In Home Alone 2: Lost in New York, Kevin checks into this famous hotel using his dad's credit card.", a: "What is the Plaza Hotel?" },
-    { q: "This is the name of George Bailey's hometown in It's a Wonderful Life.", a: "What is Bedford Falls?" },
+    { q: "This actor played Buddy, the human raised by elves, in the 2003 movie Elf.", a: "Who is Will Ferrell?" },
+    { q: "The Grinch looks down from his mountain on this town, home of the Whos.", a: "What is Whoville?" },
+    { q: "In A Christmas Story, Ralphie's dad wins this \"major award,\" which is shaped like a woman's leg.", a: "What is a leg lamp?", dd: true },
+    { q: "In Love Actually, this actor plays the British Prime Minister who dances through 10 Downing Street.", a: "Who is Hugh Grant?" },
+    { q: "In The Nightmare Before Christmas, Jack Skellington is the Pumpkin King of this place.", a: "What is Halloween Town?" },
   ]},
   { name: "🎵 Music Mix", clues: [
-    { q: "George Michael and Andrew Ridgeley released \"Last Christmas\" in 1984 as this pop duo.", a: "Who is Wham!?" },
-    { q: "Bing Crosby's recording of this Irving Berlin song is considered the best-selling single of all time.", a: "What is \"White Christmas\"?" },
-    { q: "This singer's 2023 album GUTS includes the hit songs \"vampire\" and \"bad idea right?\"", a: "Who is Olivia Rodrigo?" },
-    { q: "In \"The Twelve Days of Christmas,\" this is the gift on the seventh day.", a: "What are seven swans a-swimming?" },
-    { q: "This Beyoncé album won the Grammy for Album of the Year in 2025.", a: "What is Cowboy Carter?" },
+    { q: "Finish the Brenda Lee song title: \"Rockin' Around the Christmas ____.\"", a: "What is Tree?" },
+    { q: "According to the song, Frosty the Snowman came to life when the children put this on his head.", a: "What is an old silk hat?" },
+    { q: "His 2011 Christmas album Under the Mistletoe includes a duet of \"All I Want for Christmas Is You\" with Mariah Carey.", a: "Who is Justin Bieber?" },
+    { q: "This Canadian singer of \"Blinding Lights\" performs under this stage name, which has an unusual spelling.", a: "Who is The Weeknd?" },
+    { q: "This Christmas carol's original Latin title is \"Adeste Fideles.\"", a: "What is \"O Come, All Ye Faithful\"?" },
   ]},
   { name: "🍪 Sweet Treats & Eats", clues: [
-    { q: "The French Christmas cake called bûche de Noël is decorated to look like this.", a: "What is a log (a Yule log)?" },
-    { q: "This German fruit bread, dusted with powdered sugar, is said to look like a baby wrapped in a blanket.", a: "What is stollen?" },
-    { q: "Traditional British Christmas pudding is often poured with this liquor and set on fire before serving.", a: "What is brandy?" },
-    { q: "Gingerbread houses became popular in Germany after the Brothers Grimm published this fairy tale.", a: "What is Hansel and Gretel?" },
-    { q: "This thick Mexican hot chocolate, made with masa (corn dough), is a holiday favorite with tamales.", a: "What is champurrado?" },
+    { q: "Along with cookies and milk for Santa, many kids leave out these orange vegetables for the reindeer.", a: "What are carrots?" },
+    { q: "This dense holiday cake, packed with candied fruit and nuts, is famous for being regifted.", a: "What is fruitcake?" },
+    { q: "This warm holiday drink is made by heating wine or apple cider with cinnamon, cloves, and orange.", a: "What is mulled wine (or mulled cider)?" },
+    { q: "In Britain, these tiny colorful cookie decorations are called \"hundreds and thousands.\"", a: "What are sprinkles (nonpareils)?" },
+    { q: "This Spanish Christmas candy is a nougat made from honey, egg whites, and almonds.", a: "What is turrón?" },
   ]},
   { name: "📺 Pop Culture Potpourri", clues: [
-    { q: "In The Office, Dwight Schrute runs a farm that grows this crop.", a: "What are beets?" },
-    { q: "Directed by Christopher Nolan, this 2023 film won the Oscar for Best Picture.", a: "What is Oppenheimer?" },
-    { q: "In The Mandalorian, the character fans first called \"Baby Yoda\" is actually named this.", a: "Who is Grogu?", dd: true },
-    { q: "In the early Marvel movies, Tony Stark's AI assistant is named this.", a: "Who is JARVIS?" },
-    { q: "In Friends, Ross dresses up as \"the Holiday\" one of these animals to teach his son about Hanukkah.", a: "What is an armadillo?" },
+    { q: "SpongeBob SquarePants lives in a pineapple under the sea in this town.", a: "What is Bikini Bottom?" },
+    { q: "This Disney movie about a magical family in Colombia includes the song \"We Don't Talk About Bruno.\"", a: "What is Encanto?" },
+    { q: "In The Wizard of Oz, this is the name of Dorothy's little dog.", a: "Who is Toto?" },
+    { q: "This block-building video game is the best-selling video game of all time.", a: "What is Minecraft?" },
+    { q: "In the Netflix series Wednesday, Wednesday Addams is sent to this boarding school.", a: "What is Nevermore Academy?" },
   ]},
   { name: "❄️ Science & Geography", clues: [
-    { q: "The North Pole sits in the middle of this ocean, which is mostly covered in floating ice.", a: "What is the Arctic Ocean?" },
-    { q: "Unlike most deer species, both male and female reindeer grow these.", a: "What are antlers?" },
-    { q: "Mistletoe is called this type of plant because it takes water and nutrients from the tree it grows on.", a: "What is a parasitic plant (a parasite)?" },
-    { q: "Poinsettias are native to this country and were named after the first U.S. ambassador to it.", a: "What is Mexico?" },
-    { q: "The real Saint Nicholas was a 4th-century bishop in the city of Myra, located in this modern-day country.", a: "What is Turkey (Türkiye)?" },
+    { q: "This is the largest planet in our solar system.", a: "What is Jupiter?" },
+    { q: "Santa lives at the North Pole, but almost all wild penguins live in this half of the world.", a: "What is the Southern Hemisphere?" },
+    { q: "On the Fahrenheit scale, water freezes at this temperature.", a: "What is 32 degrees?" },
+    { q: "This is the longest river in South America.", a: "What is the Amazon?", dd: true },
+    { q: "This country is home to Santa Claus Village in Rovaniemi and calls itself Santa's official home.", a: "What is Finland?" },
   ]},
 ];
 
 const FINAL = {
-  category: "Christmas Literature",
-  q: "This 1823 poem, usually credited to Clement Clarke Moore, gave the names of Santa's eight reindeer to the world.",
-  a: "What is \"A Visit from St. Nicholas\" (\"'Twas the Night Before Christmas\")?"
+  category: "A Christmas Carol",
+  q: "In Charles Dickens' story, this is the name of Ebenezer Scrooge's dead business partner, whose ghost visits him first, wrapped in chains.",
+  a: "Who is Jacob Marley?"
 };
 
 const TIMER_SECONDS = 20;
@@ -242,7 +242,7 @@ const TIMER_SECONDS = 20;
 /* =========================================================
    STATE (auto-saves; still works if the browser blocks saving)
    ========================================================= */
-const SAVE_KEY = "xmasJeopardyMediumState";
+const SAVE_KEY = "xmasJeopardyJustRightState";
 const freshState = () => ({
   teams: [{ name: "Team 1", score: 0 }, { name: "Team 2", score: 0 }],
   used: [], penalty: false, timer: false
